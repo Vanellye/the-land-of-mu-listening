@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10151d">
+<meta name="description" content="The Land of Mu — listen to audio candidates, inspect provenance, and record a human listening review.">
+<title>The Land of Mu — Listening Room</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1017;--panel:#141d28;--panel2:#1b2735;--text:#edf3fa;--muted:#a9b8c8;--line:#304154;--accent:#9ed7c1;--warn:#f2d39a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#203044 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:900px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.eyebrow{letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-size:.75rem;font-weight:700}h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.04;margin:.35rem 0}h2{font-size:1.2rem;margin:0 0 14px}.sub{color:var(--muted);max-width:650px}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted);font-size:.8rem}
+.panel{background:linear-gradient(145deg,var(--panel),#101822);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:18px;box-shadow:0 12px 36px #0003}
+label{display:block;font-weight:650;margin:12px 0 6px}select,input,textarea{width:100%;background:#0c131c;color:var(--text);border:1px solid #40536a;border-radius:10px;padding:12px;font:inherit}textarea{min-height:110px;resize:vertical}
+audio{width:100%;margin:18px 0 8px}button,.button{display:inline-flex;align-items:center;justify-content:center;border:1px solid #5a786f;border-radius:11px;padding:11px 15px;background:#1d3a34;color:#eafff5;font-weight:700;text-decoration:none;cursor:pointer;font:inherit}button.secondary,.button.secondary{background:#182433;border-color:var(--line);color:var(--text)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}.metric{background:#0c141e;border:1px solid var(--line);border-radius:12px;padding:12px}.metric small{display:block;color:var(--muted)}.metric strong{display:block;margin-top:3px;overflow-wrap:anywhere}
+.notice{border-left:3px solid var(--warn);padding:10px 13px;background:#2a241a;color:#f6e5c7;border-radius:0 10px 10px 0;font-size:.92rem}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px}.check{display:flex;align-items:flex-start;gap:9px;font-weight:400;margin:0;background:#0c141e;padding:10px;border:1px solid var(--line);border-radius:10px}.check input{width:auto;margin-top:5px}
+footer{color:var(--muted);font-size:.85rem;margin-top:28px}a{color:#b5e6d5}hr{border:0;border-top:1px solid var(--line);margin:18px 0}.status{color:var(--accent);font-size:.9rem;min-height:1.4em}.fine{color:var(--muted);font-size:.9rem}
+@media(min-width:700px){main{padding-top:48px}.panel{padding:26px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="top"><span class="eyebrow">The Land of Mu · Audio archive</span><span class="pill">Public listening room</span></div>
+<h1>Listen closely.</h1>
+<p class="sub">A small, transparent listening room for audio renders and mastering candidates. Choose a version, play it, inspect its provenance, and record your own listening notes.</p>
+</header>
+
+<section class="panel" aria-labelledby="player-title">
+<h2 id="player-title">Track selection</h2>
+<label for="track">Choose an audio file</label>
+<select id="track">
+<option value="master">Returning Light — Master candidate (24-bit / 48 kHz)</option>
+<option value="premaster">Returning Light — Original premaster (16-bit / 44.1 kHz)</option>
+</select>
+<audio id="player" controls preload="metadata">
+  Your browser does not support HTML audio. Use the download link below.
+</audio>
+<div class="actions">
+<a class="button" id="download" href="https://raw.githubusercontent.com/Vanellye/the-land-of-mu/main/renders/wav/returning-light-demo-master.wav" download>Download selected WAV</a>
+<a class="button secondary" href="https://github.com/Vanellye/the-land-of-mu" target="_blank" rel="noopener">Production repository</a>
+</div>
+<div class="meta" aria-live="polite">
+<div class="metric"><small>Selected version</small><strong id="version">Master candidate</strong></div>
+<div class="metric"><small>Duration</small><strong id="duration">5.644 sec</strong></div>
+<div class="metric"><small>Format</small><strong id="format">PCM S24LE · 48 kHz · Stereo</strong></div>
+<div class="metric"><small>Integrated loudness</small><strong id="loudness">-13.77 LUFS</strong></div>
+<div class="metric"><small>True peak</small><strong id="peak">-9.41 dBTP</strong></div>
+<div class="metric"><small>SHA-256</small><strong id="hash" style="font-size:.75rem">e69f1f247a17d0cbd4f8877bc9e4ddaac1ac4c77f7bd3e4bde8f8d836f45b2dc</strong></div>
+</div>
+<p class="fine" id="report-link">Mastering evidence: <a href="https://github.com/Vanellye/the-land-of-mu/blob/main/renders/wav/returning-light-demo-master.wav.mastering.json" target="_blank" rel="noopener">view measurement report</a>.</p>
+</section>
+
+<section class="panel">
+<h2>Listening review</h2>
+<p class="fine">Your review is saved in this browser on this device. Export a JSON copy to keep it or share it with the project owner. This static page does not transmit reviews to a server.</p>
+<form id="review">
+<label for="reviewer">Reviewer (optional)</label><input id="reviewer" name="reviewer" autocomplete="name" placeholder="Your name or initials">
+<label for="decision">Your decision</label>
+<select id="decision" name="decision" required>
+<option value="pending">Pending — still listening</option><option value="approved">Approved for listening review</option><option value="changes_requested">Changes requested</option><option value="rejected">Not approved</option>
+</select>
+<label for="reviewDate">Review date</label><input id="reviewDate" name="reviewDate" type="date" required>
+<label for="equipment">Playback equipment / environment</label><input id="equipment" name="equipment" placeholder="e.g. headphones, phone speaker, room monitors">
+<label>Listening checklist</label>
+<div class="checks">
+<label class="check"><input type="checkbox" name="checks" value="No clicks, pops, glitches, or dropouts"> No clicks, pops, glitches, or dropouts</label>
+<label class="check"><input type="checkbox" name="checks" value="Timing and transitions feel intentional"> Timing and transitions feel intentional</label>
+<label class="check"><input type="checkbox" name="checks" value="Tonal balance and dynamics reviewed"> Tonal balance and dynamics reviewed</label>
+<label class="check"><input type="checkbox" name="checks" value="Stereo and mono compatibility checked"> Stereo and mono compatibility checked</label>
+<label class="check"><input type="checkbox" name="checks" value="Fade and ending checked"> Fade and ending checked</label>
+<label class="check"><input type="checkbox" name="checks" value="Headphone and speaker playback checked"> Headphone and speaker playback checked</label>
+</div>
+<label for="notes">Notes and timestamps</label><textarea id="notes" name="notes" placeholder="Describe what you hear. Include timestamps for any changes needed."></textarea>
+<div class="actions"><button type="submit">Save review on this device</button><button class="secondary" type="button" id="export">Export review JSON</button><button class="secondary" type="button" id="clear">Clear saved review</button></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</form>
+</section>
+
+<section class="panel">
+<h2>Provenance & release status</h2>
+<div class="notice">This is a short sine-oscillator pipeline demonstration, not a finished commercial recording. Automated loudness processing is complete; creative mastering and human engineering assessment are not.</div>
+<ul>
+<li>Track ID: <code>demo-returning-light</code></li>
+<li>Master source: <a href="https://github.com/Vanellye/the-land-of-mu/blob/main/renders/wav/returning-light-demo-master.wav" target="_blank" rel="noopener">mastered WAV in production repository</a></li>
+<li>Render receipt: <a href="https://github.com/Vanellye/the-land-of-mu/blob/main/renders/receipts/returning-light-demo.render.json" target="_blank" rel="noopener">original render receipt</a></li>
+<li>Music ledger: <a href="https://github.com/Vanellye/the-land-of-mu/blob/main/MUSIC-LEDGER.md" target="_blank" rel="noopener">catalog and evidence ledger</a></li>
+<li>Rights review: Pending</li><li>Human listening approval: Pending</li><li>Public distribution approval: Not granted</li>
+</ul>
+<p class="fine">A listening review records an individual's assessment. It does not by itself grant rights clearance or authorize commercial/public distribution.</p>
+</section>
+<footer>© The Land of Mu · Listening room · <a href="https://github.com/Vanellye/the-land-of-mu-listening">Page source</a></footer>
+</main>
+<script>
+(()=>{
+const files={
+ master:{src:"https://raw.githubusercontent.com/Vanellye/the-land-of-mu/main/renders/wav/returning-light-demo-master.wav",name:"returning-light-demo-master.wav",version:"Master candidate",duration:"5.644 sec",format:"PCM S24LE · 48 kHz · Stereo",loudness:"-13.77 LUFS",peak:"-9.41 dBTP",hash:"e69f1f247a17d0cbd4f8877bc9e4ddaac1ac4c77f7bd3e4bde8f8d836f45b2dc",report:true},
+ premaster:{src:"https://raw.githubusercontent.com/Vanellye/the-land-of-mu/main/renders/wav/returning-light-demo.wav",name:"returning-light-demo.wav",version:"Original premaster",duration:"5.644 sec",format:"PCM S16LE · 44.1 kHz · Stereo",loudness:"Not measured",peak:"-17.21 dBFS sample peak",hash:"5506ff80d0485eadf4f7795b01cc048e9388c4aaf69433ab8bb660a4acae5342",report:false}
+};
+const $=id=>document.getElementById(id),track=$("track"),player=$("player"),form=$("review"),key="mu-listening-review-v1";
+function choose(){const f=files[track.value];player.src=f.src;$("download").href=f.src;$("download").download=f.name;$("version").textContent=f.version;$("duration").textContent=f.duration;$("format").textContent=f.format;$("loudness").textContent=f.loudness;$("peak").textContent=f.peak;$("hash").textContent=f.hash;$("report-link").hidden=!f.report}
+function collect(){const f=files[track.value];return {schema:"mu-listening-review/1.0",track_id:"demo-returning-light",file:f.name,file_sha256:f.hash,reviewer:$("reviewer").value,decision:$("decision").value,review_date:$("reviewDate").value,equipment:$("equipment").value,checks:[...form.querySelectorAll('input[name="checks"]:checked')].map(x=>x.value),notes:$("notes").value,recorded_at:new Date().toISOString(),page:"the-land-of-mu-listening"}}
+function load(){try{const x=JSON.parse(localStorage.getItem(key)||"null");if(!x)return;$("reviewer").value=x.reviewer||"";$("decision").value=x.decision||"pending";$("reviewDate").value=x.review_date||$("reviewDate").value;$("equipment").value=x.equipment||"";$("notes").value=x.notes||"";for(const c of form.querySelectorAll('input[name="checks"]'))c.checked=(x.checks||[]).includes(c.value);$("status").textContent="Saved review restored on this device."}catch(e){$("status").textContent="Could not restore the saved review."}}
+function exportJSON(){const data=collect(),blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mu-listening-review-"+data.file.replace(/\.wav$/,"")+".json";a.click();URL.revokeObjectURL(url);$("status").textContent="Review JSON exported."}
+track.addEventListener("change",()=>{player.pause();choose()});
+form.addEventListener("submit",e=>{e.preventDefault();try{localStorage.setItem(key,JSON.stringify(collect()));$("status").textContent="Review saved in this browser. Export a JSON copy to share it."}catch(err){$("status").textContent="Local storage unavailable. Use Export review JSON instead."}});
+$("export").addEventListener("click",exportJSON);
+$("clear").addEventListener("click",()=>{localStorage.removeItem(key);form.reset();$("reviewDate").value=new Date().toISOString().slice(0,10);$("status").textContent="Saved local review cleared."});
+$("reviewDate").value=new Date().toISOString().slice(0,10);choose();load();
+})();
+</script>
+</body></html>
